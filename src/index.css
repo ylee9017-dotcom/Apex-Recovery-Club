@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+:root {
+  --cobalt: #2A4BFF;
+  --cobalt-hover: #1E3AE0;
+  --cobalt-soft: rgba(42, 75, 255, 0.09);
+  --graphite: #0E1116;
+  --graphite-2: #1C212B;
+  --graphite-border: rgba(255, 255, 255, 0.12);
+  --fog: #F3F5F9;
+  --cloud: #E6EAF1;
+  --white: #FFFFFF;
+  --slate: #596273;
+  --slate-light: #B8C0D0;
+  --lime: #C8FF3D;
+  --amber: #FFB020;
+
+  --radius-sheet: 28px;
+  --radius-card: 20px;
+  --shadow-soft: 0 10px 30px rgba(14, 17, 22, 0.08);
+  --shadow-sheet: 0 18px 42px rgba(14, 17, 22, 0.12);
+
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--fog);
+    color: var(--graphite);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--fog);
+    color: var(--graphite);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 4.6rem);
+    line-height: 1.03;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+  }
+
+  h2 {
+    letter-spacing: -0.025em;
+    font-weight: 800;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--cobalt);
+    outline-offset: 2px;
+  }
+
+  .dark-surface :focus-visible {
+    outline: 3px solid var(--lime);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.roadside-shadow {
+  box-shadow: var(--shadow-soft);
+}
+
+.sheet-shadow {
+  box-shadow: var(--shadow-sheet);
+}
+
+.dark-surface {
+  background-color: var(--graphite);
+  color: var(--white);
+}
+
+.dark-card {
+  background-color: var(--graphite-2);
+  border: 1px solid var(--graphite-border);
+}
+
+.chip-spring {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 160ms ease,
+              color 160ms ease,
+              border-color 160ms ease;
+}
+
+.chip-spring:active {
+  transform: scale(0.96);
+}
+
+.btn-press {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 160ms ease,
+              border-color 160ms ease,
+              box-shadow 160ms ease;
+}
+
+.btn-press:active {
+  transform: scale(0.98);
+}
+
+/* Custom range slider for Tow Estimator */
+input[type="range"].roadside-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+}
+
+input[type="range"].roadside-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--lime);
+  border: 3px solid var(--graphite);
+  cursor: pointer;
+}
+
+input[type="range"].roadside-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--lime);
+  border: 3px solid var(--graphite);
+  cursor: pointer;
+}
+
+/* Accordion styling using native details/summary */
+details.faq-item > summary {
+  list-style: none;
+}
+
+details.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.faq-item .faq-plus {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+details.faq-item[open] .faq-plus {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .chip-spring,
+  .btn-press,
+  details.faq-item .faq-plus,
+  .eta-ring-progress {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .chip-spring:active,
+  .btn-press:active {
+    transform: none !important;
+  }
+}
+
+/* Safe area bottom bar spacing on mobile */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.page-mobile-pad {
+  padding-bottom: calc(68px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .page-mobile-pad {
+    padding-bottom: 0;
+  }
+}

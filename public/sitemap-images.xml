@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://example-apex-recovery.test/</loc>
+    <image:image>
+      <image:loc>https://example-apex-recovery.test/src/assets/images/og_roadside_towing_1797625542563.jpg</image:loc>
+      <image:title>Flatbed Tow Truck in Sample City, XX — Apex Recovery Club</image:title>
+      <image:caption>Clean flatbed tow truck moving along a wide city boulevard under bright overcast daylight with cool slate and cobalt tones</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://example-apex-recovery.test/src/assets/images/service_flatbed_loading_1797625543900.jpg</image:loc>
+      <image:title>Flatbed Towing Service</image:title>
+      <image:caption>Silver sedan secured with blue straps on a clean aluminum flatbed tow truck parked beside a wide urban avenue</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://example-apex-recovery.test/src/assets/images/service_jump_start_1797625544005.jpg</image:loc>
+      <image:title>Car Battery Jump Start Service</image:title>
+      <image:caption>Coiled heavy-duty jumper cables placed beside the open hood of a dark gray SUV parked safely along a quiet street</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://example-apex-recovery.test/src/assets/images/service_tire_change_1797625544405.jpg</image:loc>
+      <image:title>Flat Tire Change Service</image:title>
+      <image:caption>Blue hydraulic floor jack and organized roadside tool case next to a silver sedan tire on a wide paved shoulder</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://example-apex-recovery.test/src/assets/images/service_motorcycle_tow_1797625543878.jpg</image:loc>
+      <image:title>Motorcycle Towing Transport</image:title>
+      <image:caption>Dark gray street motorcycle strapped upright in a front wheel chock on a metal flatbed platform with blue tie-downs</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://example-apex-recovery.test/src/assets/images/survival_highway_shoulder_1797625544865.jpg</image:loc>
+      <image:title>Highway Breakdown Safety Shoulder</image:title>
+      <image:caption>Blue passenger sedan parked completely behind the white line on a paved highway shoulder with orange warning triangles nearby</image:caption>
+    </image:image>
+  </url>
+</urlset>

@@ -1,0 +1,23 @@
+# Apex Recovery Club
+
+> 24/7 towing and roadside assistance serving Sample City, XX, Example County, and nearby areas (North Town, South Side, East District, West Village, Central Plaza). All contact/location fields below are sample demo data.
+
+Note: This file is optional and is not expected to affect Google Search rankings. All core facts appear directly on the main HTML page.
+
+## Contact (Sample Demo Info)
+- Phone (24/7): 123-456-7890
+- SMS location line: 123-456-7890
+- Address: 1234 Example Ave, Sample City, XX 00000
+- Hours: Open 24/7, 365 days a year
+- Website: https://example-apex-recovery.test/
+
+## Services
+- Emergency towing
+- Flatbed towing (AWD, EV, low-clearance, damaged vehicles)
+- Wheel-lift towing
+- Heavy-duty towing
+- Motorcycle towing
+- Jump start & battery service
+- Flat tire change
+- Car lockout service
+- Fuel delivery & winch-out recovery

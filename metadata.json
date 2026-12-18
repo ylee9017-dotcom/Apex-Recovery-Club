@@ -1,0 +1,6 @@
+{
+  "name": "Apex Recovery Club — 24/7 Towing & Roadside Assistance",
+  "description": "24/7 tow truck, flatbed towing, and roadside assistance in Sample City, XX. Call or text 123-456-7890 (sample demo info) anytime.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
