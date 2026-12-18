@@ -175,7 +175,7 @@ export function BookingForm({
       onSubmit={handleSubmit}
       noValidate
       data-endpoint={BUSINESS.formEndpoint}
-      className={`rounded-[28px] p-5 sm:p-6 ${
+      className={`rounded-[24px] sm:rounded-[28px] p-4 sm:p-6 ${
         isDark
           ? 'dark-card text-white'
           : 'bg-white border border-[var(--cloud)] sheet-shadow text-[var(--graphite)]'
@@ -217,7 +217,7 @@ export function BookingForm({
         >
           What do you need?
         </legend>
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-2 min-[390px]:grid-cols-3 gap-2">
           {SERVICE_CHIPS.map((chip) => {
             const active = selectedService === chip.label;
             return (
@@ -229,7 +229,7 @@ export function BookingForm({
                   trackStart();
                   setSelectedService(chip.label);
                 }}
-                className={`chip-spring rounded-full text-xs sm:text-sm font-semibold px-2.5 h-9 border whitespace-nowrap truncate ${
+                className={`chip-spring rounded-full text-xs sm:text-sm font-semibold px-2.5 h-10 min-[390px]:h-9 border whitespace-nowrap ${
                   active
                     ? isDark
                       ? 'bg-[var(--lime)] text-[var(--graphite)] border-[var(--lime)]'
@@ -331,7 +331,7 @@ export function BookingForm({
           Vehicle type
         </legend>
         <div
-          className={`grid grid-cols-4 gap-1 p-1 rounded-full ${
+          className={`grid grid-cols-2 min-[460px]:grid-cols-4 gap-1 p-1 rounded-2xl min-[460px]:rounded-full ${
             isDark ? 'bg-[var(--graphite)] border border-white/12' : 'bg-[var(--fog)] border border-[var(--cloud)]'
           }`}
         >
@@ -346,7 +346,7 @@ export function BookingForm({
                   trackStart();
                   setVehicle(opt.id);
                 }}
-                className={`chip-spring rounded-full h-9 text-[11px] sm:text-xs font-semibold px-1.5 whitespace-nowrap truncate ${
+                className={`chip-spring rounded-xl min-[460px]:rounded-full h-9 text-xs font-semibold px-2 whitespace-nowrap ${
                   active
                     ? isDark
                       ? 'bg-[var(--lime)] text-[var(--graphite)]'

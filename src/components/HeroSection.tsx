@@ -44,7 +44,7 @@ export function HeroSection() {
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left column: Headline, copy, direct CTAs, ETA ring */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-6 min-w-0 space-y-5 sm:space-y-6">
             {/* Static ETA ring signature chip */}
             <div className="inline-flex items-center gap-3 rounded-full bg-[var(--lime)] text-[var(--graphite)] pl-2 pr-4 py-1.5">
               <svg
@@ -89,11 +89,11 @@ export function HeroSection() {
               {heroSubhead}
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 pt-1">
               <a
                 href={BUSINESS.phoneHref}
                 onClick={() => pushDataLayerEvent('call_click', { source: 'hero_primary' })}
-                className="btn-press inline-flex items-center justify-center gap-2.5 rounded-full bg-[var(--cobalt)] hover:bg-[var(--cobalt-hover)] text-white font-semibold text-base h-14 px-7 whitespace-nowrap"
+                className="btn-press inline-flex items-center justify-center gap-2.5 rounded-full bg-[var(--cobalt)] hover:bg-[var(--cobalt-hover)] text-white font-semibold text-sm sm:text-base h-14 px-6 sm:px-7 whitespace-nowrap"
               >
                 <Phone className="w-5 h-5 shrink-0" aria-hidden="true" />
                 <span className="font-mono-tabular">Call {BUSINESS.phone}</span>
@@ -101,34 +101,34 @@ export function HeroSection() {
               <a
                 href={BUSINESS.smsHref}
                 onClick={() => pushDataLayerEvent('sms_click', { source: 'hero_secondary' })}
-                className="btn-press inline-flex items-center justify-center gap-2.5 rounded-full bg-white hover:bg-[var(--cloud)]/60 text-[var(--graphite)] border border-[var(--cloud)] font-semibold text-base h-14 px-7 whitespace-nowrap"
+                className="btn-press inline-flex items-center justify-center gap-2.5 rounded-full bg-white hover:bg-[var(--cloud)]/60 text-[var(--graphite)] border border-[var(--cloud)] font-semibold text-sm sm:text-base h-14 px-6 sm:px-7 whitespace-nowrap"
               >
                 <MessageSquare className="w-5 h-5 text-[var(--cobalt)] shrink-0" aria-hidden="true" />
                 <span>Text Us Your Location</span>
               </a>
             </div>
 
-            <p className="text-xs sm:text-sm text-[var(--slate)]">
+            <p className="text-xs sm:text-sm text-[var(--slate)] leading-relaxed">
               Serving {BUSINESS.serviceAreaShort} · {BUSINESS.licensedInsured}
             </p>
           </div>
 
           {/* Right column: Map-first SVG canvas + floating booking sheet */}
-          <div className="lg:col-span-6 relative" id="request-help">
+          <div className="lg:col-span-6 min-w-0 relative" id="request-help">
             {/* Stylized inline SVG city map (<12KB), NOT a live tracker */}
             <div className="relative rounded-[28px] overflow-hidden border border-[var(--cloud)] bg-[#EAEEF5] p-3 sm:p-4 roadside-shadow space-y-3">
               <div className="flex items-center justify-between gap-2 px-1">
                 <span className="inline-flex items-center rounded-full bg-white/95 border border-[var(--cloud)] px-3 py-1 text-[11px] font-semibold text-[var(--graphite)] shadow-sm">
                   <span className="font-mono-tabular">Illustrative route · Not a live tracker</span>
                 </span>
-                <span className="hidden sm:inline text-[11px] font-medium text-[var(--slate)]">
+                <span className="hidden sm:inline text-[11px] font-medium text-[var(--slate)] whitespace-nowrap">
                   Dispatch preview
                 </span>
               </div>
 
               <svg
                 viewBox="0 0 600 320"
-                className="w-full h-[175px] sm:h-[200px] rounded-[20px] block bg-[#F3F5F9]"
+                className="w-full h-[160px] min-[420px]:h-[180px] sm:h-[210px] lg:h-[195px] rounded-[20px] block bg-[#F3F5F9]"
                 role="img"
                 aria-labelledby="hero-map-title hero-map-desc"
               >
@@ -237,17 +237,17 @@ export function HeroSection() {
         {/* Full-width Proof Bar beneath Hero */}
         <div
           aria-label="Service highlights"
-          className="mt-8 sm:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3"
+          className="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3"
         >
           {PROOF_ITEMS.map((item, idx) => {
             const Icon = proofIcons[idx];
             return (
               <div
                 key={item}
-                className="flex items-center gap-2.5 rounded-full bg-white border border-[var(--cloud)] px-4 py-3 text-xs sm:text-sm font-semibold text-[var(--graphite)] roadside-shadow"
+                className="flex items-center gap-2.5 rounded-2xl xl:rounded-full bg-white border border-[var(--cloud)] px-4 py-3 text-xs sm:text-sm font-semibold text-[var(--graphite)] roadside-shadow"
               >
                 <Icon className="w-4 h-4 text-[var(--cobalt)] shrink-0" aria-hidden="true" />
-                <span className="truncate">{item}</span>
+                <span className="leading-snug">{item}</span>
               </div>
             );
           })}

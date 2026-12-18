@@ -1,8 +1,28 @@
-import { Phone, MessageSquare, Navigation } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Phone, MessageSquare, Navigation, Menu, X } from 'lucide-react';
 import { BUSINESS } from '../data/siteConfig';
 import { pushDataLayerEvent } from '../utils/towLogic';
 
+const NAV_LINKS = [
+  { href: '#services', label: 'Services' },
+  { href: '#pricing', label: 'Pricing' },
+  { href: '#truck-types', label: 'Flatbed vs Wheel-Lift' },
+  { href: '#areas', label: 'Coverage' },
+  { href: '#faq', label: 'FAQs' },
+];
+
 export function TopBar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
+
   const handleCall = (source: string) => {
     pushDataLayerEvent('call_click', { source });
   };
@@ -21,8 +41,8 @@ export function TopBar() {
       </a>
 
       {/* Non-sticky compact announcement strip so mobile sticky total stays under 15% */}
-      <div className="bg-[var(--graphite)] text-white text-xs sm:text-sm py-2 px-4">
-        <div className="max-w-[1200px] mx-auto flex items-center justify-between gap-4">
+      <div className="bg-[var(--graphite)] text-white text-xs sm:text-sm py-2 px-3 sm:px-6">
+        <div className="max-w-[1200px] mx-auto flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
             <span
               className="inline-block w-2 h-2 rounded-full bg-[var(--lime)] shrink-0"
@@ -41,66 +61,99 @@ export function TopBar() {
       </div>
 
       {/* Strict 3-zone sticky top navigation bar */}
-      <header className="sticky top-0 z-40 h-14 bg-white/95 backdrop-blur-md border-b border-[var(--cloud)]">
-        <div className="max-w-[1200px] h-full mx-auto px-4 sm:px-6 flex items-center justify-between gap-3 sm:gap-8">
+      <header className="sticky top-0 z-40 h-[52px] sm:h-14 bg-white/95 backdrop-blur-md border-b border-[var(--cloud)]">
+        <div className="max-w-[1200px] h-full mx-auto px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-5">
           <a
             href="#top"
-            className="font-display font-extrabold text-base sm:text-xl tracking-tight text-[var(--graphite)] whitespace-nowrap shrink-0 truncate"
+            className="font-display font-extrabold text-[15px] sm:text-xl tracking-tight text-[var(--graphite)] whitespace-nowrap min-w-0 truncate"
           >
             {BUSINESS.name}
           </a>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-6 text-sm font-medium text-[var(--slate)]"
+            className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-[var(--slate)]"
           >
-            <a
-              href="#services"
-              className="hover:text-[var(--graphite)] transition-colors whitespace-nowrap shrink-0"
-            >
-              Services
-            </a>
-            <a
-              href="#pricing"
-              className="hover:text-[var(--graphite)] transition-colors whitespace-nowrap shrink-0"
-            >
-              Pricing
-            </a>
-            <a
-              href="#truck-types"
-              className="hover:text-[var(--graphite)] transition-colors whitespace-nowrap shrink-0"
-            >
-              Flatbed vs Wheel-Lift
-            </a>
-            <a
-              href="#areas"
-              className="hover:text-[var(--graphite)] transition-colors whitespace-nowrap shrink-0"
-            >
-              Coverage
-            </a>
-            <a
-              href="#faq"
-              className="hover:text-[var(--graphite)] transition-colors whitespace-nowrap shrink-0"
-            >
-              FAQs
-            </a>
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="hover:text-[var(--graphite)] transition-colors whitespace-nowrap shrink-0"
+              >
+                {link.label}
+              </a>
+            ))}
           </nav>
 
-          <a
-            href={BUSINESS.phoneHref}
-            onClick={() => handleCall('top_bar')}
-            className="btn-press inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[var(--cobalt)] hover:bg-[var(--cobalt-hover)] text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-5 h-10 whitespace-nowrap shrink-0"
-          >
-            <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span className="font-mono-tabular">Call {BUSINESS.phone}</span>
-          </a>
+          <div className="flex items-center gap-2 shrink-0">
+            <a
+              href={BUSINESS.phoneHref}
+              onClick={() => handleCall('top_bar')}
+              className="btn-press inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[var(--cobalt)] hover:bg-[var(--cobalt-hover)] text-white text-xs sm:text-sm font-semibold px-3 sm:px-5 h-9 sm:h-10 whitespace-nowrap shrink-0"
+            >
+              <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
+              <span>
+                <span className="hidden min-[420px]:inline">Call </span>
+                <span className="font-mono-tabular">{BUSINESS.phone}</span>
+              </span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav-drawer"
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[var(--cloud)] bg-[var(--fog)] text-[var(--graphite)] hover:bg-[var(--cloud)]/70 transition-colors shrink-0 cursor-pointer"
+            >
+              {menuOpen ? (
+                <X className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+              ) : (
+                <Menu className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
+
+        {/* Mobile & Tablet Portrait slide-down navigation drawer */}
+        {menuOpen && (
+          <nav
+            id="mobile-nav-drawer"
+            aria-label="Mobile and tablet navigation"
+            className="lg:hidden absolute top-full left-0 right-0 bg-white border-b border-[var(--cloud)] shadow-[0_14px_30px_rgba(14,17,22,0.12)] px-4 sm:px-6 py-4"
+          >
+            <div className="max-w-[1200px] mx-auto grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold text-[var(--graphite)] hover:bg-[var(--fog)] transition-colors"
+                >
+                  <span>{link.label}</span>
+                  <span aria-hidden="true" className="text-[var(--cobalt)]">→</span>
+                </a>
+              ))}
+              <a
+                href={BUSINESS.smsHref}
+                onClick={() => {
+                  handleSms('mobile_nav_drawer');
+                  setMenuOpen(false);
+                }}
+                className="flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold text-[var(--cobalt)] bg-[var(--cobalt-soft)] hover:bg-[var(--cobalt)]/15 transition-colors"
+              >
+                <span>Text Us Your Location</span>
+                <MessageSquare className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </a>
+            </div>
+          </nav>
+        )}
       </header>
 
-      {/* Sticky mobile bottom action bar: 48px+ tap targets, safe-area padding */}
+      {/* Sticky mobile bottom action bar: 48px tap targets, safe-area padding */}
       <nav
         aria-label="Quick roadside actions"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/96 backdrop-blur-md border-t border-[var(--cloud)] px-3 pt-2 pb-safe shadow-[0_-6px_24px_rgba(14,17,22,0.08)]"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/96 backdrop-blur-md border-t border-[var(--cloud)] px-3 pt-1.5 pb-safe shadow-[0_-6px_24px_rgba(14,17,22,0.08)]"
       >
         <div className="grid grid-cols-3 gap-2">
           <a

@@ -26,29 +26,29 @@ export function ProcessSection() {
           </p>
         </div>
 
-        {/* 4-Node Step Tracker: horizontal desktop, vertical mobile */}
-        <ol className="relative grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-5 mb-12">
+        {/* 4-Node Step Tracker: horizontal desktop, 2x2 tablet, vertical mobile */}
+        <ol className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7 lg:gap-5 mb-12">
           {/* Connector line desktop */}
           <div
-            className="hidden md:block absolute top-6 left-[12.5%] right-[12.5%] h-[2px] bg-[var(--cloud)]"
+            className="hidden lg:block absolute top-6 left-[12.5%] right-[12.5%] h-[2px] bg-[var(--cloud)]"
             aria-hidden="true"
           />
           {PROCESS_STEPS.map((step, index) => (
             <li
               key={step.number}
-              className="relative flex md:flex-col items-start md:items-center md:text-center gap-4"
+              className="relative flex lg:flex-col items-start lg:items-center lg:text-center gap-4 min-w-0"
             >
               {/* Mobile vertical connector */}
               {index < PROCESS_STEPS.length - 1 && (
                 <span
-                  className="md:hidden absolute left-6 top-12 -bottom-6 w-[2px] bg-[var(--cloud)]"
+                  className="sm:hidden absolute left-6 top-12 -bottom-6 w-[2px] bg-[var(--cloud)]"
                   aria-hidden="true"
                 />
               )}
               <div className="relative z-10 w-12 h-12 rounded-full bg-[var(--graphite)] text-[var(--lime)] font-mono-tabular font-bold text-base flex items-center justify-center shrink-0 border-4 border-white shadow-sm">
                 {step.number}
               </div>
-              <div className="pt-1 md:pt-0">
+              <div className="pt-1 lg:pt-0 min-w-0">
                 <h3 className="font-display text-lg font-bold text-[var(--graphite)] mb-1">
                   {step.title}
                 </h3>

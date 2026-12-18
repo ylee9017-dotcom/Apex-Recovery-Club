@@ -23,6 +23,9 @@ export function TruckComparisonSection() {
 
           {/* Full visible HTML comparison table — never hidden behind a toggle */}
           <div className="rounded-[24px] bg-white border border-[var(--cloud)] roadside-shadow overflow-hidden mb-6">
+            <p className="md:hidden px-4 py-2 text-[11px] font-medium text-[var(--slate)] bg-[var(--fog)] border-b border-[var(--cloud)]">
+              Swipe sideways to compare columns →
+            </p>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[680px]">
                 <thead className="bg-[var(--fog)] border-b border-[var(--cloud)] text-xs font-semibold text-[var(--slate)]">
@@ -73,7 +76,7 @@ export function TruckComparisonSection() {
           </div>
 
           {/* One-line recommendations */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-10">
             {VEHICLE_RECOMMENDATIONS.map((item) => (
               <div
                 key={item.label}
@@ -130,14 +133,14 @@ export function TruckComparisonSection() {
           className="rounded-[28px] bg-white border border-[var(--cloud)] p-6 sm:p-8 roadside-shadow"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div className="lg:col-span-4">
+            <div className="lg:col-span-4 min-w-0">
               <div
-                className="rounded-[20px] bg-[var(--fog)] border-2 border-dashed border-[var(--cobalt)]/50 aspect-square max-w-[300px] mx-auto lg:mx-0 flex flex-col items-center justify-center p-6 text-center"
+                className="rounded-[20px] bg-[var(--fog)] border-2 border-dashed border-[var(--cobalt)]/50 aspect-square max-w-[260px] sm:max-w-[300px] mx-auto lg:mx-0 flex flex-col items-center justify-center p-6 text-center"
                 role="img"
                 aria-label="Placeholder for verified team portrait photo, 600 by 600 pixels"
               >
                 <UserCheck className="w-8 h-8 text-[var(--cobalt)] mb-3" aria-hidden="true" />
-                <p className="font-mono-tabular text-xs font-semibold text-[var(--graphite)] mb-1">
+                <p className="font-mono-tabular text-xs font-semibold text-[var(--graphite)] mb-1 break-all">
                   crew-driver-portrait.webp
                 </p>
                 <p className="text-[11px] text-[var(--slate)]">
@@ -145,7 +148,7 @@ export function TruckComparisonSection() {
                 </p>
               </div>
             </div>
-            <div className="lg:col-span-8 space-y-3">
+            <div className="lg:col-span-8 min-w-0 space-y-3">
               <h2 className="text-2xl sm:text-3xl text-[var(--graphite)]">
                 Who Is Behind the Wheel?
               </h2>

@@ -97,7 +97,7 @@ export function SurvivalVideoSection() {
                   for stopped emergency and towing vehicles on the shoulder.
                 </p>
               </div>
-              <p className="text-xs font-mono-tabular font-semibold pt-3 border-t border-[var(--graphite)]/20">
+              <p className="text-xs font-mono-tabular font-semibold pt-3 border-t border-[var(--graphite)]/20 break-words">
                 Official {BUSINESS.state} reference: {BUSINESS.stateDotMoveOverUrl}
               </p>
             </div>
@@ -125,14 +125,14 @@ export function SurvivalVideoSection() {
                   referrerPolicy="no-referrer"
                   className="w-full aspect-[4/3] object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0E1116]/85 via-[#0E1116]/35 to-transparent flex flex-col justify-end p-5 text-white">
-                  <div className="flex items-center gap-2.5 mb-1.5">
-                    <PlayCircle className="w-6 h-6 text-[var(--lime)] shrink-0" aria-hidden="true" />
-                    <span className="font-mono-tabular text-xs font-semibold">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0E1116]/90 via-[#0E1116]/40 to-transparent flex flex-col justify-end p-3.5 sm:p-5 text-white">
+                  <div className="flex items-start sm:items-center gap-2 mb-1">
+                    <PlayCircle className="w-5 h-5 sm:w-6 sm:h-6 text-[var(--lime)] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
+                    <span className="font-mono-tabular text-[11px] sm:text-xs font-semibold break-all leading-snug">
                       60–90 sec YouTube embed slot · example.test/youtube-sample-video
                     </span>
                   </div>
-                  <p className="text-xs text-white/90">
+                  <p className="text-[11px] sm:text-xs text-white/90 leading-snug">
                     Embed the published YouTube video here and enable VideoObject schema only after the video is live.
                   </p>
                 </div>

@@ -35,7 +35,7 @@ export function CoverageReviewsSection() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* Embedded Google Map placeholder */}
-            <div className="lg:col-span-5 rounded-[24px] bg-[var(--fog)] border-2 border-dashed border-[var(--cobalt)]/50 p-6 flex flex-col justify-between min-h-[280px]">
+            <div className="lg:col-span-5 min-w-0 rounded-[24px] bg-[var(--fog)] border-2 border-dashed border-[var(--cobalt)]/50 p-5 sm:p-6 flex flex-col justify-between min-h-[260px]">
               <div className="space-y-2">
                 <div className="w-10 h-10 rounded-xl bg-white border border-[var(--cloud)] flex items-center justify-center text-[var(--cobalt)]">
                   <MapPin className="w-5 h-5" aria-hidden="true" />
@@ -50,17 +50,20 @@ export function CoverageReviewsSection() {
                 </p>
               </div>
               <div className="pt-5 border-t border-[var(--cloud)]/80 text-xs space-y-1">
-                <p className="font-mono-tabular font-semibold text-[var(--graphite)]">
+                <p className="font-mono-tabular font-semibold text-[var(--graphite)] break-words">
                   Service base: {BUSINESS.address}
                 </p>
-                <p className="text-[var(--slate)]">
+                <p className="text-[var(--slate)] break-all">
                   Google Business Profile URL: {BUSINESS.googleProfileUrl}
                 </p>
               </div>
             </div>
 
             {/* Service areas table */}
-            <div className="lg:col-span-7 rounded-[24px] bg-white border border-[var(--cloud)] roadside-shadow overflow-hidden">
+            <div className="lg:col-span-7 min-w-0 rounded-[24px] bg-white border border-[var(--cloud)] roadside-shadow overflow-hidden">
+              <p className="sm:hidden px-4 py-2 text-[11px] font-medium text-[var(--slate)] bg-[var(--fog)] border-b border-[var(--cloud)]">
+                Swipe sideways to view all areas →
+              </p>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse min-w-[460px]">
                   <thead className="bg-[var(--fog)] border-b border-[var(--cloud)] text-xs font-semibold text-[var(--slate)]">
@@ -113,16 +116,16 @@ export function CoverageReviewsSection() {
                 Placeholder cards for verified reviews only. No ratings or stars are fabricated.
               </p>
             </div>
-            <p className="text-xs font-mono-tabular text-[var(--slate)]">
+            <p className="text-xs font-mono-tabular text-[var(--slate)] break-all">
               Review link: {BUSINESS.googleReviewUrl}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {REVIEW_PLACEHOLDERS.map((item, idx) => (
               <figure
                 key={idx}
-                className="flex flex-col justify-between gap-4"
+                className="flex flex-col justify-between gap-4 md:last:col-span-2 lg:last:col-span-1"
               >
                 <blockquote className="relative rounded-[24px] rounded-bl-md bg-white border border-[var(--cloud)] p-6 roadside-shadow text-sm sm:text-base text-[var(--graphite)] leading-relaxed">
                   <MessageCircle

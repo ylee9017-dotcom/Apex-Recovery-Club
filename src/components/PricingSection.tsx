@@ -57,7 +57,7 @@ export function PricingSection() {
 
         {/* Tow Estimator App Calculator */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-12">
-          <div className="lg:col-span-7 dark-card rounded-[28px] p-6 sm:p-7 space-y-6">
+          <div className="lg:col-span-7 min-w-0 dark-card rounded-[28px] p-5 sm:p-7 space-y-6">
             <div className="flex items-center gap-2.5 text-white">
               <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center">
                 <Calculator className="w-5 h-5 text-[var(--lime)]" aria-hidden="true" />
@@ -70,7 +70,7 @@ export function PricingSection() {
               <legend className="text-xs font-semibold text-[var(--slate-light)] mb-2">
                 Vehicle type
               </legend>
-              <div className="grid grid-cols-4 gap-1.5 p-1 rounded-full bg-[var(--graphite)] border border-white/12">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-2xl sm:rounded-full bg-[var(--graphite)] border border-white/12">
                 {VEHICLE_OPTIONS.map((opt) => {
                   const active = vehicle === opt.id;
                   return (
@@ -82,7 +82,7 @@ export function PricingSection() {
                         setVehicle(opt.id);
                         trackUse('vehicle', opt.id);
                       }}
-                      className={`chip-spring rounded-full h-10 text-xs sm:text-sm font-semibold px-2 whitespace-nowrap truncate cursor-pointer ${
+                      className={`chip-spring rounded-xl sm:rounded-full h-10 text-xs sm:text-sm font-semibold px-2.5 whitespace-nowrap cursor-pointer ${
                         active
                           ? 'bg-[var(--lime)] text-[var(--graphite)]'
                           : 'text-[var(--slate-light)] hover:text-white'
@@ -225,7 +225,7 @@ export function PricingSection() {
           </div>
 
           {/* Result card */}
-          <div className="lg:col-span-5 dark-card rounded-[28px] p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-5 min-w-0 dark-card rounded-[28px] p-5 sm:p-7 flex flex-col justify-between gap-6">
             <div>
               <span className="inline-block rounded-full bg-[var(--lime)] text-[var(--graphite)] font-mono-tabular text-xs font-bold px-3 py-1 mb-4">
                 {estimate.hasQuote ? 'Estimate range' : 'Live quote line'}
@@ -281,9 +281,9 @@ export function PricingSection() {
             <a
               href={BUSINESS.phoneHref}
               onClick={() => pushDataLayerEvent('call_click', { source: 'pricing_estimator' })}
-              className="btn-press inline-flex items-center justify-center gap-2 rounded-full bg-[var(--lime)] hover:bg-[#b8ee2d] text-[var(--graphite)] font-bold text-base h-14 px-6 whitespace-nowrap"
+              className="btn-press inline-flex items-center justify-center gap-2 rounded-full bg-[var(--lime)] hover:bg-[#b8ee2d] text-[var(--graphite)] font-bold text-sm sm:text-base min-h-14 py-3 px-4 sm:px-6 text-center"
             >
-              <Phone className="w-5 h-5 shrink-0" aria-hidden="true" />
+              <Phone className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" aria-hidden="true" />
               <span className="font-mono-tabular">Call {BUSINESS.phone} for Quote</span>
             </a>
           </div>
@@ -291,33 +291,33 @@ export function PricingSection() {
 
         {/* Always-visible pricing factors table */}
         <div className="dark-card rounded-[24px] overflow-hidden">
-          <div className="px-6 py-4 border-b border-white/10">
+          <div className="px-4 sm:px-6 py-4 border-b border-white/10">
             <h3 className="font-display text-lg font-bold text-white">
               What affects your tow price
             </h3>
           </div>
-          <div className="overflow-x-auto">
+          <div>
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-white/10 text-xs font-semibold text-[var(--slate-light)]">
-                  <th scope="col" className="py-3.5 px-6 whitespace-nowrap">
+                  <th scope="col" className="py-3.5 px-4 sm:px-6 w-[40%] sm:w-auto sm:whitespace-nowrap">
                     Pricing factor
                   </th>
-                  <th scope="col" className="py-3.5 px-6">
+                  <th scope="col" className="py-3.5 px-4 sm:px-6">
                     Why it matters
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/10 text-sm">
+              <tbody className="divide-y divide-white/10 text-xs sm:text-sm">
                 {PRICING_FACTORS.map((row) => (
                   <tr key={row.factor}>
                     <th
                       scope="row"
-                      className="py-4 px-6 font-semibold text-white whitespace-nowrap align-top"
+                      className="py-3.5 sm:py-4 px-4 sm:px-6 font-semibold text-white sm:whitespace-nowrap align-top leading-snug"
                     >
                       {row.factor}
                     </th>
-                    <td className="py-4 px-6 text-[var(--slate-light)] leading-relaxed">
+                    <td className="py-3.5 sm:py-4 px-4 sm:px-6 text-[var(--slate-light)] leading-relaxed align-top">
                       {row.why}
                     </td>
                   </tr>

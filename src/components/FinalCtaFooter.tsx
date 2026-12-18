@@ -9,18 +9,18 @@ export function FinalCtaFooter() {
       {/* Section 13: Final Conversion (Graphite night section, lime accents) */}
       <section className="dark-surface py-16 sm:py-22 border-t border-white/10">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-6 min-w-0 space-y-5 sm:space-y-6">
               <span className="inline-block rounded-full bg-[var(--lime)] text-[var(--graphite)] font-mono-tabular text-xs font-bold px-3.5 py-1">
                 24/7 Towing Dispatch
               </span>
-              <h2 className="text-3xl sm:text-5xl text-white leading-tight">
+              <h2 className="text-3xl sm:text-4xl xl:text-5xl text-white leading-tight">
                 Stuck on the road? Call dispatch now.
               </h2>
               <a
                 href={BUSINESS.phoneHref}
                 onClick={() => pushDataLayerEvent('call_click', { source: 'final_cta_big_number' })}
-                className="block font-mono-tabular font-bold text-4xl sm:text-6xl text-[var(--lime)] hover:underline tracking-tight"
+                className="block font-mono-tabular font-bold text-3xl min-[400px]:text-4xl sm:text-5xl xl:text-6xl text-[var(--lime)] hover:underline tracking-tight"
               >
                 {BUSINESS.phone}
               </a>
@@ -28,7 +28,7 @@ export function FinalCtaFooter() {
                 Serving {BUSINESS.serviceAreaShort}. Typical arrival is{' '}
                 {BUSINESS.typicalArrival} minutes once dispatch confirms your exact spot and vehicle.
               </p>
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3">
                 <a
                   href={BUSINESS.phoneHref}
                   onClick={() => pushDataLayerEvent('call_click', { source: 'final_cta_button' })}
@@ -48,7 +48,7 @@ export function FinalCtaFooter() {
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-6 min-w-0">
               <BookingForm
                 idPrefix="footer-booking"
                 theme="dark"
@@ -70,7 +70,7 @@ export function FinalCtaFooter() {
               {BUSINESS_FACTS.map((fact) => (
                 <div
                   key={fact.label}
-                  className="pb-3 border-b border-[var(--cloud)] last:border-b-0 md:[&:nth-last-child(2)]:border-b-0"
+                  className="min-w-0 pb-3 border-b border-[var(--cloud)] last:border-b-0 md:[&:nth-last-child(2)]:border-b-0"
                 >
                   <dt className="text-xs font-semibold text-[var(--slate)] mb-1">
                     {fact.label}
